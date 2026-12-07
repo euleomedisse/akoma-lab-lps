@@ -22,6 +22,20 @@
   <meta name="twitter:title" content="Tendências de Marketing pra 2027: e-book grátis | Akoma">
   <meta name="twitter:description" content="Guia grátis com 10 áreas, 20 ferramentas e um plano de 90 dias. Leitura pra 2027, com fonte em cada número.">
   <meta name="twitter:image" content="https://euleomedisse.github.io/akoma-lab-lps/assets/img/lp/og-ebook-tendencias.jpg">
+  <!-- Meta Pixel: Pixel AkomaLab (PageView ao carregar) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1980885982625175');
+    fbq('track', 'PageView');
+  </script>
+  <!-- Fim do Meta Pixel -->
   <link rel="icon" href="assets/img/lp/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +44,7 @@
   <link rel="stylesheet" href="assets/css/lp.css">
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1980885982625175&ev=PageView&noscript=1"></noscript>
   <a class="pular" href="#captura">Ir para o formulário</a>
   <header class="topo">
     <div class="wrap">
@@ -198,6 +213,42 @@
                 <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder=" " required aria-describedby="e-empresa">
                 <label for="f-empresa">Empresa ou atividade</label><span class="barra" aria-hidden="true"></span>
                 <span class="erro" id="e-empresa" aria-live="polite"></span>
+              </div>
+            </div>
+            <fieldset class="qualif">
+              <legend>Você é dono(a) ou decide o marketing do negócio?</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="decisor" value="sim" data-tag="decisor-sim" required aria-describedby="e-decisor"><span>Sim</span></label>
+                <label class="opcao"><input type="radio" name="decisor" value="nao" data-tag="decisor-nao" aria-describedby="e-decisor"><span>Não</span></label>
+              </div>
+              <span class="erro" id="e-decisor" aria-live="polite"></span>
+            </fieldset>
+            <div class="duas">
+              <div class="campo campo--select">
+                <select id="f-segmento" name="segmento" required aria-describedby="e-segmento">
+                  <option value="" selected disabled>Selecione</option>
+                  <option value="servicos" data-tag="segmento-servicos">Serviços</option>
+                  <option value="comercio" data-tag="segmento-comercio">Comércio ou varejo</option>
+                  <option value="industria" data-tag="segmento-industria">Indústria</option>
+                  <option value="saude" data-tag="segmento-saude">Saúde</option>
+                  <option value="educacao" data-tag="segmento-educacao">Educação</option>
+                  <option value="tecnologia" data-tag="segmento-tecnologia">Tecnologia</option>
+                  <option value="outro" data-tag="segmento-outro">Outro</option>
+                </select>
+                <label for="f-segmento">Segmento do negócio</label><span class="barra" aria-hidden="true"></span>
+                <span class="erro" id="e-segmento" aria-live="polite"></span>
+              </div>
+              <div class="campo campo--select">
+                <select id="f-equipe" name="equipe" required aria-describedby="e-equipe">
+                  <option value="" selected disabled>Selecione</option>
+                  <option value="so-eu" data-tag="equipe-so-eu">Só eu</option>
+                  <option value="2-5" data-tag="equipe-2-5">2 a 5 pessoas</option>
+                  <option value="6-20" data-tag="equipe-6-20">6 a 20 pessoas</option>
+                  <option value="21-50" data-tag="equipe-21-50">21 a 50 pessoas</option>
+                  <option value="mais-50" data-tag="equipe-mais-50">Mais de 50 pessoas</option>
+                </select>
+                <label for="f-equipe">Tamanho da equipe</label><span class="barra" aria-hidden="true"></span>
+                <span class="erro" id="e-equipe" aria-live="polite"></span>
               </div>
             </div>
             <div class="mel" aria-hidden="true">
