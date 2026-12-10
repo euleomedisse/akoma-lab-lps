@@ -305,15 +305,23 @@
     }
 
     /* RD Station: não bloqueia o download se falhar. */
-    enviarParaRD(montarConversaoRD());
+    var envioRD = enviarParaRD(montarConversaoRD());
 
-    /* Meta Pixel: Lead para todo cadastro válido; LeadQualificado só para dono(a) ou decisor. */
+    /* Meta Pixel: Lead, CompleteRegistration e LeadQualificado só depois que o RD Station aceitou o envio (HTTP 2xx),
+       igual às LPs dos e-books CRM, Tráfego e IA (souakoma.com.br). */
     var eventId = novoEventId();
     var decisor = valorSelecionado('decisor');
     var qualificado = !!(decisor && decisor.value === 'sim');
     var dadosPixel = { content_name: RD_CONVERSION_IDENTIFIER, content_category: 'ebook' };
-    pixel('track', 'Lead', dadosPixel, eventId);
-    if (qualificado) pixel('trackCustom', 'LeadQualificado', dadosPixel, eventId);
+    Promise.resolve(envioRD).then(function (res) {
+      if (res && res.status >= 200 && res.status < 300) {
+        pixel('track', 'Lead', dadosPixel, eventId);
+        /* CompleteRegistration: mesmo momento do Lead, mas com eventID próprio (sufixo -cr)
+           para a Meta não deduplicar os dois. Usado pelas campanhas de Vendas, onde o Lead não pode ser otimizado. */
+        pixel('track', 'CompleteRegistration', dadosPixel, eventId + '-cr');
+        if (qualificado) pixel('trackCustom', 'LeadQualificado', dadosPixel, eventId);
+      }
+    });
 
     mostrarObrigado();
   });
